@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: vicous-luxury-frontend
+    runtime: node
+    region: oregon
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      # Set these in the Render dashboard — do NOT commit real values here
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DJANGO_API_URL
+        sync: false          # e.g. https://yourusername.pythonanywhere.com
+      - key: DJANGO_API_TOKEN
+        sync: false
+      - key: PYTHONANYWHERE_USER
+        sync: false          # e.g. yourusername  (no .pythonanywhere.com)
